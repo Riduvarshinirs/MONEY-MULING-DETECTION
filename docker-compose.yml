@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: riduvarshini/backend:v1
+    container_name: moneymuling-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - mmd-net
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE: http://localhost:8000
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    image: riduvarshini/frontend:v1
+    container_name: moneymuling-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - mmd-net
+networks:
+  mmd-net:
+    driver: bridge
