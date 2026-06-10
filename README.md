@@ -2,9 +2,6 @@
 
 Web-based graph forensics application for detecting money muling rings from transaction CSV files.
 
-## Live Demo URL
-- Add your deployed URL here after deployment.
-
 ## Tech Stack
 - Backend: Python, FastAPI, Pandas, NetworkX
 - Frontend: React, Cytoscape.js, Vite
@@ -168,31 +165,12 @@ Access:
 docker compose down
 ```
 
-### Tag and Push to Docker Hub
-Replace `yourusername` with your Docker Hub username.
-```bash
-docker build -t frontend-local:v1 ./frontend
-docker build -t backend-local:v1 ./backend
-docker tag frontend-local:v1 yourusername/frontend:v1
-docker tag backend-local:v1 yourusername/backend:v1
-docker push yourusername/frontend:v1
-docker push yourusername/backend:v1
-```
-
-### Pull and Run on Another Machine
-```bash
-docker pull yourusername/frontend:v1
-docker pull yourusername/backend:v1
-docker compose up -d
-```
 
 ## Known Limitations
 - Heuristic false-positive controls are rule-based, not ML-trained.
 - Very dense graphs can increase runtime for cycle/path enumeration.
 - Ring merging across overlapping patterns can be tuned further for specific datasets.
 
-## Team Members
-- Add names here.
 
 ## Repository Hygiene
 - Keep repo public.
